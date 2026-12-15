@@ -13,7 +13,7 @@ Plain static HTML and CSS, no build step and no dependencies. Hosted on GitHub P
 - `index.html` – the whole site (Czech).
 - `styles.css` – styles (black and white, pixel accents).
 - `main.js` – small enhancements: navigation highlights the current section, scroll progress bar, reveal on scroll, before/after slider, full-page viewer, project filter, copy-email button, interactive pixel mark. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
-- `fonts/` – self-hosted Geist (headings and body text) and Departure Mono (labels and numbers) (SIL Open Font License, see the `OFL-*.txt` files in `fonts/`).
+- `fonts/` – self-hosted Jersey 15 (pixel headings and numbers), Doto (large dot-matrix numbers) and Geist (body text) (SIL Open Font License, see the `OFL-*.txt` files in `fonts/`).
 - `img/` – portfolio screenshots (WebP).
 - `404.html` – not-found page.
 - `og.png`, `apple-touch-icon.png` – share preview and home-screen icon.

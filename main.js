@@ -64,7 +64,7 @@
     set();
   });
 
-  // Project filter (the index in the hero opens the matching filter too).
+  // Project filter (links with data-filter open the matching filter too).
   var filterBar = document.querySelector('.filters');
   var projects = document.querySelectorAll('.project-list > .project');
   function applyFilter(kind) {
@@ -84,7 +84,7 @@
       var b = e.target.closest('button');
       if (b) applyFilter(b.dataset.filter);
     });
-    document.querySelectorAll('.hero-index a[data-filter]').forEach(function (a) {
+    document.querySelectorAll('a[data-filter]').forEach(function (a) {
       a.addEventListener('click', function () { applyFilter(a.dataset.filter); });
     });
   }
@@ -128,7 +128,7 @@
   // Hero: a dot matrix that redraws itself into each service.
   var matrix = document.querySelector('.matrix canvas');
   if (matrix && matrix.getContext) {
-    var COLS = 24, ROWS = 18;
+    var SW = 24, SH = 18;
     var shapes = [
       { cap: 'Weby', rows: [
         '', '.######################.', '.#.*.+.+..............#.', '.######################.',
@@ -142,85 +142,104 @@
         '.......#........#', '.......#.**..++.#', '.......#.**..++.#', '.......#........#',
         '.......#.******.#', '.......#........#', '.......#...##...#', '.......##########'] },
       { cap: 'Rozšíření do prohlížeče', rows: [
-        '', '', '..........###', '.........#####', '..........###', '......############',
-        '......############', '......############', '........##########***', '........##########****',
-        '........##########***', '......############', '......############', '......############',
-        '......############'] },
+        '', '..........####', '.........#....#', '.........#....#', '......####....#####', '......#...........#', '......#...........#', '......###.........#', '........#.........#***', '........#.........#****', '........#.........#***', '......###.........#', '......#...........#', '......#...........#', '......#############'] },
       { cap: 'AI workshopy', rows: [
         '', '...........#', '...........#.......*', '...........#......***', '..........###......*',
         '..........###', '.........#####', '......###########', '...#################',
         '......###########', '.........#####', '..........###', '..........###', '...........#',
         '...+.......#', '..+++......#', '...+'] }
     ];
-    var N = COLS * ROWS;
-    shapes.forEach(function (s) {
-      s.t = new Float32Array(N); s.a = new Uint8Array(N);
-      s.rows.forEach(function (row, y) {
-        for (var x = 0; x < row.length && x < COLS; x++) {
-          var c = row[x], i = y * COLS + x;
-          if (c === '#') s.t[i] = 1;
-          else if (c === '+') s.t[i] = 0.45;
-          else if (c === '*') { s.t[i] = 1; s.a[i] = 1; }
-        }
-      });
-    });
     var ctx = matrix.getContext('2d');
     var cap = document.querySelector('.matrix-cap');
-    var level = new Float32Array(N), accent = new Uint8Array(N), delay = new Float32Array(N);
-    var current = 0, changedAt = 0, running = false, last = 0, cw = 0, ch = 0, raf = 0;
     var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4f26a';
+    var cols, rows, N, cell, dpr, sx, sy, fade, level, accent, delay, spark, target, tacc;
+    var current = 0, changedAt = 0, running = false, last = 0, raf = 0;
 
-    function size() {
-      var r = matrix.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = Math.max(1, Math.round(r.width * dpr)); ch = Math.max(1, Math.round(r.height * dpr));
-      matrix.width = cw; matrix.height = ch;
+    function layout() {
+      var r = matrix.getBoundingClientRect();
+      var box = matrix.closest('.container').getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      matrix.width = Math.round(r.width * dpr); matrix.height = Math.round(r.height * dpr);
+      var visible = Math.max(1, Math.min(r.right, box.right) - r.left); // part inside the content column
+      cell = Math.max(6, Math.min(20, Math.floor(r.height / (SH + 4)), Math.floor(visible / (SW + 2))));
+      cols = Math.ceil(r.width / cell); rows = Math.ceil(r.height / cell); N = cols * rows;
+      sx = Math.round((visible / cell - SW) / 2); sy = Math.round((rows - SH) / 2);
+      var cx = sx + SW / 2, cy = sy + SH / 2;
+      var rxL = Math.max(1, cx + 3), rxR = Math.max(rxL, cols - cx), ry = Math.max(1, rows / 2);
+      fade = new Float32Array(N); level = new Float32Array(N); accent = new Uint8Array(N);
+      delay = new Float32Array(N); spark = new Float32Array(N); target = new Float32Array(N); tacc = new Uint8Array(N);
+      for (var i = 0; i < N; i++) {
+        var px = (i % cols) + .5 - cx, dx = px / (px < 0 ? rxL : rxR), dy = (Math.floor(i / cols) + .5 - cy) / ry;
+        fade[i] = Math.max(0, 1 - Math.pow(Math.sqrt(dx * dx + dy * dy), 1.6));
+      }
+      var fc = matrix.parentNode.querySelector('figcaption');
+      if (fc) { fc.style.left = sx * cell + 'px'; fc.style.width = SW * cell + 'px'; fc.style.top = (sy + SH + 1) * cell + 'px'; fc.style.bottom = 'auto'; }
+      setShape(current, performance.now());
     }
     function setShape(k, now) {
       current = k; changedAt = now;
-      var ox = Math.random() < 0.5 ? 0 : COLS - 1, oy = Math.random() < 0.5 ? 0 : ROWS - 1;
+      var s = shapes[k];
+      target.fill(0); tacc.fill(0);
+      s.rows.forEach(function (row, y) {
+        for (var x = 0; x < row.length; x++) {
+          var gx = sx + x, gy = sy + y;
+          if (gx < 0 || gy < 0 || gx >= cols || gy >= rows) continue;
+          var i = gy * cols + gx, c = row[x];
+          target[i] = c === '#' || c === '*' ? 1 : c === '+' ? 0.45 : 0;
+          tacc[i] = c === '*' ? 1 : 0;
+        }
+      });
+      var ox = sx + (Math.random() < .5 ? 0 : SW), oy = sy + (Math.random() < .5 ? 0 : SH);
       for (var i = 0; i < N; i++) {
-        var dx = (i % COLS) - ox, dy = Math.floor(i / COLS) - oy;
-        delay[i] = Math.sqrt(dx * dx + dy * dy) * 22;
+        var dx = (i % cols) - ox, dy = Math.floor(i / cols) - oy;
+        delay[i] = Math.sqrt(dx * dx + dy * dy) * 20;
       }
-      if (cap) cap.textContent = shapes[k].cap;
+      if (cap) cap.textContent = s.cap;
     }
     function draw(now, instant) {
-      var s = shapes[current], cell = Math.min(cw / COLS, ch / ROWS);
-      var offX = (cw - cell * COLS) / 2, offY = (ch - cell * ROWS) / 2;
-      var dot = Math.max(1, Math.round(cell * 0.56)), pad = (cell - dot) / 2;
-      ctx.clearRect(0, 0, cw, ch);
+      var dot = Math.max(2, Math.round(cell * 0.55 * dpr)), pad = (cell * dpr - dot) / 2, c = cell * dpr;
+      ctx.clearRect(0, 0, matrix.width, matrix.height);
+      if (!instant && Math.random() < 0.5) { // ambient twinkle around the shape
+        var t = Math.floor(Math.random() * N);
+        if (target[t] === 0 && fade[t] > .15) spark[t] = 1;
+      }
       for (var i = 0; i < N; i++) {
         if (instant || now - changedAt > delay[i]) {
-          var d = s.t[i] - level[i];
-          level[i] = Math.abs(d) < 0.26 ? s.t[i] : level[i] + (d > 0 ? 0.25 : -0.25);
-          if (level[i] > 0.5 || s.t[i] > 0) accent[i] = s.a[i];
+          var d = target[i] - level[i];
+          level[i] = Math.abs(d) < 0.26 ? target[i] : level[i] + (d > 0 ? 0.25 : -0.25);
+          if (level[i] > 0.5 || target[i] > 0) accent[i] = tacc[i];
         }
-        var v = level[i];
-        var x = Math.round(offX + (i % COLS) * cell + pad), y = Math.round(offY + Math.floor(i / COLS) * cell + pad);
-        if (v <= 0.01) { ctx.fillStyle = 'rgba(237,236,232,0.06)'; }
-        else if (accent[i]) { ctx.globalAlpha = Math.max(0.15, v); ctx.fillStyle = accentColor; }
-        else { ctx.fillStyle = 'rgba(237,236,232,' + (0.08 + v * 0.84).toFixed(2) + ')'; }
+        if (spark[i] > 0) spark[i] = Math.max(0, spark[i] - 0.08);
+        var v = Math.max(level[i], spark[i] * 0.35), f = fade[i];
+        if (f <= 0.01 && v <= 0.01) continue;
+        var x = Math.round((i % cols) * c + pad), y = Math.round(Math.floor(i / cols) * c + pad);
+        if (v > 0.01 && accent[i]) { ctx.globalAlpha = Math.max(.15, v); ctx.fillStyle = accentColor; }
+        else { ctx.globalAlpha = v > 0.01 ? 0.08 + v * 0.84 : 0.075 * f; ctx.fillStyle = '#edece8'; }
         ctx.fillRect(x, y, dot, dot);
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
     }
     function tick(now) {
       raf = 0;
       if (!running) return;
       if (now - last >= 50) {
         last = now;
-        if (now - changedAt > 3400) setShape((current + 1) % shapes.length, now);
+        if (now - changedAt > 3600) setShape((current + 1) % shapes.length, now);
         draw(now);
       }
       raf = requestAnimationFrame(tick);
     }
     function start() { if (!running && !reduceMotion) { running = true; if (!raf) raf = requestAnimationFrame(tick); } }
     function stop() { running = false; }
+    function still() { for (var k = 0; k < 4; k++) draw(0, true); }
 
-    size();
-    setShape(0, performance.now());
-    if (reduceMotion) { draw(0, true); draw(0, true); draw(0, true); draw(0, true); }
-    window.addEventListener('resize', function () { size(); draw(performance.now(), reduceMotion); });
+    layout();
+    if (reduceMotion) still();
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { layout(); if (reduceMotion) still(); }, 120);
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }).observe(matrix);
     } else { start(); }
