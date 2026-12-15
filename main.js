@@ -1,14 +1,12 @@
 // Small progressive enhancements. The site works fully without JavaScript.
 (function () {
   document.documentElement.classList.add('js');
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasIO = 'IntersectionObserver' in window;
 
-  // Reveal cards and blocks as they scroll into view.
+  // Reveal blocks as they scroll into view.
   var items = document.querySelectorAll('.reveal');
-  if (reduceMotion || !hasIO) {
+  if (reduceMotion || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-visible'); });
   } else {
     var revealer = new IntersectionObserver(function (entries) {
@@ -22,24 +20,19 @@
     items.forEach(function (el) { revealer.observe(el); });
   }
 
-  // Highlight the navigation item of the section currently on screen.
+  // Navigation: highlight the section on screen; progress bar in 2 % steps.
   var links = {};
   document.querySelectorAll('.nav a').forEach(function (a) {
     links[a.getAttribute('href').slice(1)] = a;
   });
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-
-  // Scroll progress bar, filled in 2% pixel steps.
   var bar = document.querySelector('.progress span');
 
   function update() {
     var y = window.scrollY;
     var marker = y + window.innerHeight * 0.35;
     var current = null;
-    sections.forEach(function (s) {
-      if (s.offsetTop <= marker) current = s.id;
-    });
-    // At the very bottom, the last section is the active one.
+    sections.forEach(function (s) { if (s.offsetTop <= marker) current = s.id; });
     if (window.innerHeight + y >= document.documentElement.scrollHeight - 2) {
       current = sections[sections.length - 1].id;
     }
@@ -47,14 +40,11 @@
       if (id === current) links[id].setAttribute('aria-current', 'true');
       else links[id].removeAttribute('aria-current');
     });
-
     if (bar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      var p = max > 0 ? y / max : 0;
-      bar.style.width = (Math.round(p * 50) * 2) + '%';
+      bar.style.width = (max > 0 ? Math.round((y / max) * 50) * 2 : 0) + '%';
     }
   }
-
   var ticking = false;
   window.addEventListener('scroll', function () {
     if (!ticking) {
@@ -64,4 +54,36 @@
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+
+  // Before/after comparison slider.
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var range = box.querySelector('.compare-range');
+    if (!range) return;
+    function set() { box.style.setProperty('--pos', range.value + '%'); }
+    range.addEventListener('input', set);
+    set();
+  });
+
+  // Copy e-mail button (shown only where the clipboard is available).
+  var copy = document.querySelector('.copy');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(copy.dataset.copy).then(function () {
+        copy.textContent = 'Zkopírováno ■';
+        setTimeout(function () { copy.textContent = 'Zkopírovat'; }, 2000);
+      });
+    });
+  }
+
+  // Pixel mark: empty cells light up briefly under the pointer.
+  if (!reduceMotion) {
+    document.querySelectorAll('.mark .off').forEach(function (cell) {
+      cell.addEventListener('pointerenter', function () {
+        cell.classList.add('lit');
+        clearTimeout(cell._t);
+        cell._t = setTimeout(function () { cell.classList.remove('lit'); }, 450);
+      });
+    });
+  }
 })();
