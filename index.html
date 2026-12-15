@@ -5,105 +5,138 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Žemlička – vývoj webů a AI workshopy</title>
   <meta name="description" content="Portfolio webů a projektů, vývoj webů a aplikací a AI workshopy pro firmy.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top">Žemlička</a>
+      <a class="logo" href="#obsah" aria-label="Žemlička, na začátek stránky">
+        <span class="logo-mark" aria-hidden="true"></span>Žemlička
+      </a>
       <nav aria-label="Hlavní navigace">
         <a href="#sluzby">Služby</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#o-mne">O mně</a>
-        <a href="#kontakt" class="nav-cta">Kontakt</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Vývoj · AI · Workshopy</p>
-        <h1>Stavím weby a&nbsp;aplikace a&nbsp;učím firmy používat AI&nbsp;v&nbsp;praxi.</h1>
-        <p class="lead">
-          Pomáhám firmám s&nbsp;tím, co potřebují na webu, a&nbsp;ukazuju týmům, jak AI
-          zapojit do každodenní práce, aby jim ušetřila čas.
+  <main id="obsah">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="pixel-field" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <p class="meta reveal">Vývoj&nbsp;/ Aplikace&nbsp;/ AI&nbsp;workshopy</p>
+        <h1 id="hero-title" class="reveal">Weby, aplikace a&nbsp;AI workshopy pro&nbsp;firmy<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lead reveal">
+          Navrhuju a&nbsp;stavím weby a&nbsp;nástroje, které dělají přesně to, co mají.
+          A&nbsp;učím týmy používat AI tak, aby jim skutečně šetřila čas.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#portfolio">Prohlédnout projekty</a>
-          <a class="btn btn-ghost" href="#kontakt">Napsat mi</a>
+        <div class="actions reveal">
+          <a class="btn btn-solid" href="#portfolio">Projekty</a>
+          <a class="btn btn-line" href="#kontakt">Kontakt</a>
         </div>
       </div>
     </section>
 
-    <section id="sluzby" class="section">
+    <section id="sluzby" class="section" aria-labelledby="sluzby-title">
       <div class="container">
-        <h2>Služby</h2>
-        <div class="grid grid-3">
-          <article class="card">
+        <div class="section-head reveal">
+          <span class="index" aria-hidden="true">01</span>
+          <h2 id="sluzby-title">Služby</h2>
+        </div>
+        <ul class="rows">
+          <li class="row reveal">
+            <span class="row-num" aria-hidden="true">A</span>
             <h3>Vývoj webů</h3>
-            <p>Prezentační weby, portfolia a&nbsp;landing pages. Rychlé, přehledné a&nbsp;snadno udržovatelné.</p>
-          </article>
-          <article class="card">
-            <h3>Vývoj aplikací a&nbsp;automatizace</h3>
+            <p>Prezentační weby, portfolia a&nbsp;landing pages. Rychlé, přehledné, snadno udržovatelné.</p>
+          </li>
+          <li class="row reveal">
+            <span class="row-num" aria-hidden="true">B</span>
+            <h3>Aplikace a&nbsp;automatizace</h3>
             <p>Nástroje na míru, napojení na API a&nbsp;automatizace opakované práce.</p>
-          </article>
-          <article class="card card-accent">
-            <h3>AI workshopy pro firmy</h3>
+          </li>
+          <li class="row reveal">
+            <span class="row-num" aria-hidden="true">C</span>
+            <h3>AI workshopy pro&nbsp;firmy</h3>
             <p>Praktické workshopy a&nbsp;lekce: jak AI asistenty používat efektivně, bezpečně a&nbsp;s&nbsp;rozmyslem.</p>
-          </article>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="portfolio" class="section section-alt">
+    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
       <div class="container">
-        <h2>Portfolio</h2>
-        <p class="section-intro">Výběr webů a&nbsp;projektů, na kterých jsem pracoval.</p>
-        <div class="grid grid-3">
-          <!-- TODO: nahradit skutečnými projekty -->
-          <article class="card project">
-            <div class="project-thumb" aria-hidden="true"></div>
-            <h3>Projekt 1</h3>
-            <p>Krátký popis projektu, použité technologie a&nbsp;výsledek.</p>
-            <a href="#" class="project-link">Zobrazit →</a>
-          </article>
-          <article class="card project">
-            <div class="project-thumb" aria-hidden="true"></div>
-            <h3>Projekt 2</h3>
-            <p>Krátký popis projektu, použité technologie a&nbsp;výsledek.</p>
-            <a href="#" class="project-link">Zobrazit →</a>
-          </article>
-          <article class="card project">
-            <div class="project-thumb" aria-hidden="true"></div>
-            <h3>Projekt 3</h3>
-            <p>Krátký popis projektu, použité technologie a&nbsp;výsledek.</p>
-            <a href="#" class="project-link">Zobrazit →</a>
-          </article>
+        <div class="section-head reveal">
+          <span class="index" aria-hidden="true">02</span>
+          <h2 id="portfolio-title">Portfolio</h2>
+        </div>
+        <!-- TODO: nahradit skutečnými projekty -->
+        <ul class="rows projects">
+          <li class="reveal">
+            <a class="row project" href="#">
+              <span class="row-num" aria-hidden="true">01</span>
+              <h3>Projekt 1</h3>
+              <p>Krátký popis projektu a&nbsp;výsledek.</p>
+              <span class="tags">HTML / CSS</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="row project" href="#">
+              <span class="row-num" aria-hidden="true">02</span>
+              <h3>Projekt 2</h3>
+              <p>Krátký popis projektu a&nbsp;výsledek.</p>
+              <span class="tags">JavaScript</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="row project" href="#">
+              <span class="row-num" aria-hidden="true">03</span>
+              <h3>Projekt 3</h3>
+              <p>Krátký popis projektu a&nbsp;výsledek.</p>
+              <span class="tags">AI / Automatizace</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="o-mne" class="section" aria-labelledby="o-mne-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="index" aria-hidden="true">03</span>
+          <h2 id="o-mne-title">O mně</h2>
+        </div>
+        <!-- TODO: doplnit vlastní text -->
+        <div class="prose reveal">
+          <p>
+            Zajímám se o&nbsp;AI, automatizaci a&nbsp;technologie, které lidem dávají víc
+            kontroly nad jejich prací a&nbsp;časem. Mám rád jednoduchá a&nbsp;udržovatelná
+            řešení, kterým klient rozumí.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="o-mne" class="section">
-      <div class="container narrow">
-        <h2>O mně</h2>
-        <!-- TODO: doplnit vlastní text -->
-        <p>
-          Jsem vývojář se zájmem o&nbsp;AI, automatizaci a&nbsp;technologie, které lidem
-          dávají víc kontroly nad jejich prací a&nbsp;časem. Mám rád jednoduchá,
-          udržovatelná řešení, kterým klient rozumí.
-        </p>
-      </div>
-    </section>
-
-    <section id="kontakt" class="section section-alt">
-      <div class="container narrow">
-        <h2>Kontakt</h2>
-        <p>Máte projekt nebo zájem o&nbsp;workshop? Napište mi.</p>
+    <section id="kontakt" class="section contact" aria-labelledby="kontakt-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="index" aria-hidden="true">04</span>
+          <h2 id="kontakt-title">Kontakt</h2>
+        </div>
+        <p class="contact-lead reveal">Máte projekt nebo zájem o&nbsp;workshop?</p>
         <!-- TODO: doplnit kontaktní e-mail -->
-        <a class="btn btn-primary" href="mailto:TODO@example.com">Napsat e-mail</a>
-        <p class="contact-links">
+        <a class="contact-mail reveal" href="mailto:TODO@example.com">TODO@example.com</a>
+        <p class="contact-links reveal">
           <a href="https://github.com/qrust44">GitHub</a>
         </p>
       </div>
@@ -111,10 +144,12 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year">2026</span> Žemlička</p>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Žemlička</span>
+      <span>zemlicka.hrot.org</span>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script src="main.js" defer></script>
 </body>
 </html>
