@@ -126,8 +126,9 @@
 
 
   // Hero: a dot matrix that redraws itself into each service.
-  var matrix = document.querySelector('.matrix canvas');
-  if (matrix && matrix.getContext) {
+  var matrix = document.querySelector('.hero-dots');
+  var anchor = document.querySelector('.matrix');
+  if (matrix && anchor && matrix.getContext) {
     var SW = 24, SH = 18;
     var shapes = [
       { cap: 'Weby', rows: [
@@ -150,30 +151,29 @@
         '...+.......#', '..+++......#', '...+'] }
     ];
     var ctx = matrix.getContext('2d');
-    var cap = document.querySelector('.matrix-cap');
     var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4f26a';
     var cols, rows, N, cell, dpr, sx, sy, fade, level, accent, delay, spark, target, tacc;
     var current = 0, changedAt = 0, running = false, last = 0, raf = 0;
 
     function layout() {
-      var r = matrix.getBoundingClientRect();
-      var box = matrix.closest('.container').getBoundingClientRect();
+      var r = matrix.getBoundingClientRect(), box = anchor.getBoundingClientRect();
+      var content = anchor.closest('.container').getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       matrix.width = Math.round(r.width * dpr); matrix.height = Math.round(r.height * dpr);
-      var visible = Math.max(1, Math.min(r.right, box.right) - r.left); // part inside the content column
-      cell = Math.max(6, Math.min(20, Math.floor(r.height / (SH + 4)), Math.floor(visible / (SW + 2))));
+      cell = Math.max(6, Math.min(20, Math.floor(box.height / (SH + 4)), Math.floor(box.width / (SW + 2))));
       cols = Math.ceil(r.width / cell); rows = Math.ceil(r.height / cell); N = cols * rows;
-      sx = Math.round((visible / cell - SW) / 2); sy = Math.round((rows - SH) / 2);
+      sx = Math.round((box.left - r.left) / cell + (box.width / cell - SW) / 2);
+      sy = Math.round((box.top - r.top) / cell + (box.height / cell - SH) / 2);
       var cx = sx + SW / 2, cy = sy + SH / 2;
-      var rxL = Math.max(1, cx + 3), rxR = Math.max(rxL, cols - cx), ry = Math.max(1, rows / 2);
+      // Fade to nothing at the left edge of the text, out to the window edge on the right.
+      var rxL = Math.max(SW * 0.75, cx - (content.left - r.left) / cell), rxR = Math.max(rxL * 0.6, cols - cx);
+      var ry = Math.max(SH * 0.75, cy, rows - cy);
       fade = new Float32Array(N); level = new Float32Array(N); accent = new Uint8Array(N);
       delay = new Float32Array(N); spark = new Float32Array(N); target = new Float32Array(N); tacc = new Uint8Array(N);
       for (var i = 0; i < N; i++) {
         var px = (i % cols) + .5 - cx, dx = px / (px < 0 ? rxL : rxR), dy = (Math.floor(i / cols) + .5 - cy) / ry;
-        fade[i] = Math.max(0, 1 - Math.pow(Math.sqrt(dx * dx + dy * dy), 1.6));
+        fade[i] = Math.max(0, 1 - Math.pow(Math.sqrt(dx * dx + dy * dy), 1.4));
       }
-      var fc = matrix.parentNode.querySelector('figcaption');
-      if (fc) { fc.style.left = sx * cell + 'px'; fc.style.width = SW * cell + 'px'; fc.style.top = (sy + SH + 1) * cell + 'px'; fc.style.bottom = 'auto'; }
       setShape(current, performance.now());
     }
     function setShape(k, now) {
@@ -194,7 +194,6 @@
         var dx = (i % cols) - ox, dy = Math.floor(i / cols) - oy;
         delay[i] = Math.sqrt(dx * dx + dy * dy) * 20;
       }
-      if (cap) cap.textContent = s.cap;
     }
     function draw(now, instant) {
       var dot = Math.max(2, Math.round(cell * 0.55 * dpr)), pad = (cell * dpr - dot) / 2, c = cell * dpr;
