@@ -152,7 +152,7 @@
     ];
     var ctx = matrix.getContext('2d');
     var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4f26a';
-    var cols, rows, N, cell, dpr, sx, sy, fade, level, accent, delay, spark, target, tacc;
+    var cols, rows, N, cell, dpr, sx, sy, fade, level, accent, delay, target, tacc;
     var current = 0, changedAt = 0, running = false, last = 0, raf = 0;
 
     function layout() {
@@ -169,7 +169,7 @@
       var rxL = Math.max(SW * 0.75, cx - (content.left - r.left) / cell), rxR = Math.max(rxL * 0.6, cols - cx);
       var ry = Math.max(SH * 0.75, cy, rows - cy);
       fade = new Float32Array(N); level = new Float32Array(N); accent = new Uint8Array(N);
-      delay = new Float32Array(N); spark = new Float32Array(N); target = new Float32Array(N); tacc = new Uint8Array(N);
+      delay = new Float32Array(N); target = new Float32Array(N); tacc = new Uint8Array(N);
       for (var i = 0; i < N; i++) {
         var px = (i % cols) + .5 - cx, dx = px / (px < 0 ? rxL : rxR), dy = (Math.floor(i / cols) + .5 - cy) / ry;
         fade[i] = Math.max(0, 1 - Math.pow(Math.sqrt(dx * dx + dy * dy), 1.4));
@@ -198,18 +198,13 @@
     function draw(now, instant) {
       var dot = Math.max(2, Math.round(cell * 0.55 * dpr)), pad = (cell * dpr - dot) / 2, c = cell * dpr;
       ctx.clearRect(0, 0, matrix.width, matrix.height);
-      if (!instant && Math.random() < 0.5) { // ambient twinkle around the shape
-        var t = Math.floor(Math.random() * N);
-        if (target[t] === 0 && fade[t] > .15) spark[t] = 1;
-      }
       for (var i = 0; i < N; i++) {
         if (instant || now - changedAt > delay[i]) {
           var d = target[i] - level[i];
           level[i] = Math.abs(d) < 0.26 ? target[i] : level[i] + (d > 0 ? 0.25 : -0.25);
           if (level[i] > 0.5 || target[i] > 0) accent[i] = tacc[i];
         }
-        if (spark[i] > 0) spark[i] = Math.max(0, spark[i] - 0.08);
-        var v = Math.max(level[i], spark[i] * 0.35), f = fade[i];
+        var v = level[i], f = fade[i];
         if (f <= 0.01 && v <= 0.01) continue;
         var x = Math.round((i % cols) * c + pad), y = Math.round(Math.floor(i / cols) * c + pad);
         if (v > 0.01 && accent[i]) { ctx.globalAlpha = Math.max(.15, v); ctx.fillStyle = accentColor; }
