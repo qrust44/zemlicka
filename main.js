@@ -64,6 +64,54 @@
     set();
   });
 
+  // Project filter (the stats in the hero open the matching filter too).
+  var filterBar = document.querySelector('.filters');
+  var projects = document.querySelectorAll('.project-list > .project');
+  function applyFilter(kind) {
+    if (!filterBar) return;
+    filterBar.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === kind));
+    });
+    projects.forEach(function (p) {
+      var show = kind === 'vse' || p.dataset.kind === kind;
+      p.hidden = !show;
+      if (show) p.classList.add('is-visible');
+    });
+  }
+  if (filterBar) {
+    filterBar.hidden = false;
+    filterBar.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) applyFilter(b.dataset.filter);
+    });
+    document.querySelectorAll('.stats a[data-filter]').forEach(function (a) {
+      a.addEventListener('click', function () { applyFilter(a.dataset.filter); });
+    });
+  }
+
+  // Full-page viewer: a dialog with the whole page and a new/original switch.
+  document.querySelectorAll('[data-viewer]').forEach(function (link) {
+    var dlg = document.getElementById(link.dataset.viewer);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var img = dlg.querySelector('.viewer-scroll img');
+    var scroller = dlg.querySelector('.viewer-scroll');
+    var tabs = dlg.querySelectorAll('.viewer-tabs button');
+    function show(btn) {
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === btn)); });
+      img.src = btn.dataset.src; img.alt = btn.dataset.alt;
+      img.width = +btn.dataset.w; img.height = +btn.dataset.h;
+      scroller.scrollTop = 0;
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t); }); });
+    dlg.querySelector('.viewer-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      show(tabs[0]);
+      dlg.showModal();
+    });
+  });
+
   // Copy e-mail button (shown only where the clipboard is available).
   var copy = document.querySelector('.copy');
   if (copy && navigator.clipboard) {
@@ -76,14 +124,4 @@
     });
   }
 
-  // Pixel mark: empty cells light up briefly under the pointer.
-  if (!reduceMotion) {
-    document.querySelectorAll('.mark .off').forEach(function (cell) {
-      cell.addEventListener('pointerenter', function () {
-        cell.classList.add('lit');
-        clearTimeout(cell._t);
-        cell._t = setTimeout(function () { cell.classList.remove('lit'); }, 450);
-      });
-    });
-  }
 })();
