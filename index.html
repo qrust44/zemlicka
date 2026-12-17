@@ -19,10 +19,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Jan Žemlička – weby, aplikace a AI workshopy">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#000000">
-  <link rel="preload" href="fonts/jersey-15-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ecebe6">
+  <link rel="preload" href="fonts/geist-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,6 +34,7 @@
         <svg class="logo-mark" viewBox="0 0 7 4" aria-hidden="true"><rect class="lb" x="2.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="3.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="4.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="1.07" y="1.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="5.07" y="1.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="0.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="ls" x="2.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="ls" x="4.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="6.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="0.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="1.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="2.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="3.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="4.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="5.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="6.07" y="3.07" width=".86" height=".86" rx=".12"/></svg>
         <span>Jan Žemlička</span>
       </a>
+      <div class="hud" aria-hidden="true"><span class="hud-sec">§00 úvod</span><span class="hud-y">y 00000</span><span class="hud-xy">x 0000 · y 0000</span></div>
       <nav class="nav" aria-label="Hlavní navigace">
         <a href="#sluzby">Služby</a>
         <a href="#portfolio">Projekty</a>
@@ -45,104 +46,232 @@
   </header>
 
   <main id="obsah">
+    <div class="ruler" aria-hidden="true"></div>
+    <svg class="wire" aria-hidden="true" focusable="false"><path class="wire-bg"/><path class="wire-line"/><g class="wire-vias"></g></svg>
+
     <!-- ============ Úvod ============ -->
-    <section id="uvod" class="hero" aria-labelledby="hero-title">
-      <canvas class="hero-dots" aria-hidden="true"></canvas>
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-main">
-            <h1 id="hero-title">Weby, aplikace a&nbsp;práce s&nbsp;AI</h1>
-            <p class="lead">
-              Stavím <em>weby, aplikace do telefonu a&nbsp;rozšíření do prohlížeče</em>
-              pro každého, kdo má nápad, a&nbsp;automatizuji opakovanou práci. Firmám a&nbsp;týmům
-              nabízím <em>AI workshopy</em>, po kterých AI používají efektivně a&nbsp;s&nbsp;rozmyslem.
-            </p>
-            <div class="actions">
-              <a class="btn btn-solid" href="#portfolio">Moje projekty <span aria-hidden="true">→</span></a>
-              <a class="btn btn-line" href="#kontakt">Napsat mi</a>
-            </div>
-          </div>
-          <div class="matrix" aria-hidden="true"></div>
-        </div>
-        <nav class="hero-index" aria-label="Projekty podle druhu">
-          <a href="#portfolio" data-filter="web"><span class="t">Weby</span><span class="n">01</span></a>
-          <a href="#portfolio" data-filter="aplikace"><span class="t">Aplikace do telefonu</span><span class="n">02</span></a>
-          <a href="#portfolio" data-filter="rozsireni"><span class="t">Rozšíření do prohlížeče</span><span class="n">01</span></a>
-          <a href="#portfolio" data-filter="vse"><span class="t">Všechny projekty <span aria-hidden="true">→</span></span><span class="n">04</span></a>
-        </nav>
+    <section id="uvod" data-hud="§00 úvod" class="hero" aria-labelledby="hero-title">
+      <div class="art" aria-hidden="true">
+        <svg class="art-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" x="630" y="0"><circle cx="10" cy="10" r=".9" class="gd"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0V8" class="hatch"/></pattern>
+</defs>
+<g class="board"><rect class="pcb" x="630" y="-40" width="1100" height="980"/><rect class="pcb-grid" x="630" y="-40" width="1100" height="980"/>
+<path class="keep" d="M654,-40V940"/></g>
+<g class="ax">
+<path class="dash" d="M1540,-20V920"/>
+<circle class="rd" cx="1540" cy="170" r="4"/><circle class="rd" cx="1540" cy="190" r="4"/><circle class="rd" cx="1540" cy="470" r="4"/>
+
+<path class="tri" d="M1533,260h14l-7,9z"/><path class="tri" d="M1533,280h14l-7,9z"/><path class="tri" d="M1533,300h14l-7,9z"/>
+</g>
+
+<g class="hole"><circle cx="668" cy="44" r="15"/><circle class="h-in" cx="668" cy="44" r="7"/><path d="M647,44h42M668,23v42"/></g><g class="hole"><circle cx="668" cy="806" r="15"/><circle class="h-in" cx="668" cy="806" r="7"/><path d="M647,806h42M668,785v42"/></g>
+<g class="fid"><circle cx="1290" cy="860" r="11"/><circle class="f-in" cx="1290" cy="860" r="4.5"/></g>
+<g class="fp"><rect class="pad" x="713" y="98" width="9" height="12"/><rect class="pad" x="730" y="98" width="9" height="12"/><rect class="ol" x="710" y="95" width="32" height="18"/></g><text class="silk" x="726" y="89" text-anchor="middle">R12</text><g class="fp"><rect class="pad" x="767" y="44" width="9" height="12"/><rect class="pad" x="784" y="44" width="9" height="12"/><rect class="ol" x="764" y="41" width="32" height="18"/></g><text class="silk" x="780" y="35" text-anchor="middle">C7</text><g class="fp"><rect class="pad" x="1184" y="547" width="12" height="9"/><rect class="pad" x="1184" y="564" width="12" height="9"/><rect class="ol" x="1181" y="544" width="18" height="32"/></g><text class="silk" x="1204" y="564" text-anchor="start">R4</text><g class="fp"><rect class="pad" x="1237" y="514" width="9" height="12"/><rect class="pad" x="1254" y="514" width="9" height="12"/><rect class="ol" x="1234" y="511" width="32" height="18"/></g><text class="silk" x="1250" y="505" text-anchor="middle">C3</text>
+<g class="tp"><circle cx="1200" cy="470" r="8"/><circle class="tp-in" cx="1200" cy="470" r="3"/></g><text class="silk" x="1214" y="474" text-anchor="start">TP3</text>
+<g class="bga"><rect class="ol" x="669" y="655" width="101" height="86"/><path class="ol" d="M669,667L681,655"/><circle class="ball" cx="682" cy="668" r="4.3"/><circle class="ball" cx="682" cy="683" r="4.3"/><circle class="ball" cx="682" cy="698" r="4.3"/><circle class="ball" cx="682" cy="713" r="4.3"/><circle class="ball" cx="682" cy="728" r="4.3"/><circle class="ball" cx="697" cy="668" r="4.3"/><circle class="ball hot" cx="697" cy="683" r="4.3"/><circle class="ball" cx="697" cy="698" r="4.3"/><circle class="ball" cx="697" cy="713" r="4.3"/><circle class="ball" cx="697" cy="728" r="4.3"/><circle class="ball" cx="712" cy="668" r="4.3"/><circle class="ball" cx="712" cy="683" r="4.3"/><circle class="ball" cx="712" cy="698" r="4.3"/><circle class="ball hot" cx="712" cy="713" r="4.3"/><circle class="ball" cx="712" cy="728" r="4.3"/><circle class="ball" cx="727" cy="668" r="4.3"/><circle class="ball" cx="727" cy="683" r="4.3"/><circle class="ball" cx="727" cy="698" r="4.3"/><circle class="ball" cx="727" cy="713" r="4.3"/><circle class="ball" cx="727" cy="728" r="4.3"/><circle class="ball" cx="742" cy="668" r="4.3"/><circle class="ball" cx="742" cy="683" r="4.3"/><circle class="ball hot" cx="742" cy="698" r="4.3"/><circle class="ball" cx="742" cy="713" r="4.3"/><circle class="ball" cx="742" cy="728" r="4.3"/><circle class="ball" cx="757" cy="668" r="4.3"/><circle class="ball" cx="757" cy="683" r="4.3"/><circle class="ball" cx="757" cy="698" r="4.3"/><circle class="ball" cx="757" cy="713" r="4.3"/><circle class="ball hot" cx="757" cy="728" r="4.3"/></g><text class="silk" x="669" y="764" text-anchor="start">U3</text>
+<g class="dim"><path d="M1236,56v36M1560,56v36M1236,76H1560"/><path class="ar" d="M1236,76l10,-4v8zM1560,76l-10,-4v8z"/></g><text class="silk dimt" x="1398" y="68" text-anchor="middle">88,00</text>
+<g class="traces">
+<path class="t" data-g="a" d="M988,270 988,250 928,190 928,72"/>
+<circle class="via" data-g="a" cx="928" cy="72" r="3.4"/>
+<path class="t ink" data-g="a" d="M1001,270 1001,250 956,205 956,44.5 936,24.5 936,3.5"/>
+<circle class="via" data-g="a" cx="936" cy="3.5" r="3.4"/>
+<path class="t" data-g="a" d="M1014,270 1014,250 984,220 984,29.4 956,1.4 956,-36.6"/>
+<path class="t" data-g="a" d="M1027,270 1027,250 1012,235 1012,-18.5 963,-67.5 963,-175.5"/>
+<path class="t ink" data-g="a" d="M1040,270 1040,250 1040,-28.6"/>
+<path class="t" data-g="a" d="M1053,270 1053,250 1068,235 1068,-23.7 1140,-95.7 1140,-193.7"/>
+<path class="t" data-g="a" d="M1066,270 1066,250 1096,220 1096,28"/>
+<circle class="via" data-g="a" cx="1096" cy="28" r="3.4"/>
+<path class="t ink" data-g="a" d="M1079,270 1079,250 1124,205 1124,38.2 1191,-28.8 1191,-50.8"/>
+<path class="t" data-g="a" d="M1092,270 1092,250 1152,190 1152,76"/>
+<circle class="via" data-g="a" cx="1152" cy="76" r="3.4"/>
+<path class="t" data-g="b" d="M1100,278 1119,278 1179,218 1369,218 1449,138 1499,138"/>
+<circle class="via" data-g="b" cx="1499" cy="138" r="3.4"/>
+<path class="t ink" data-g="b" d="M1100,291 1119,291 1164,246 1455.3,246 1484.3,217 1519.3,217"/>
+<circle class="via" data-g="b" cx="1519.3" cy="217" r="3.4"/>
+<path class="t" data-g="b" d="M1100,304 1119,304 1149,274 1504.6,274 1573.6,205 1618.6,205"/>
+<path class="t" data-g="b" d="M1100,317 1119,317 1134,302 1549.4,302 1637.4,214 1709.4,214"/>
+<path class="t ink" data-g="b" d="M1100,330 1119,330 1701.9,330"/>
+<path class="t" data-g="b" d="M1100,343 1119,343 1134,358 1576.7,358 1636.7,418 1718.7,418"/>
+<path class="t" data-g="b" d="M1100,356 1119,356 1149,386 1498.1,386 1529.1,417 1569.1,417"/>
+<circle class="via" data-g="b" cx="1569.1" cy="417" r="3.4"/>
+<path class="t ink" data-g="b" d="M1100,369 1119,369 1164,414 1476,414"/>
+<circle class="via" data-g="b" cx="1476" cy="414" r="3.4"/>
+<path class="t" data-g="b" d="M1100,382 1119,382 1179,442 1376.2,442 1466.2,532 1562.2,532"/>
+<circle class="via" data-g="b" cx="1562.2" cy="532" r="3.4"/>
+<path class="t" data-g="c" d="M988,390 988,416 928,476 928,651.5 866,713.5 866,777.5"/>
+<circle class="via" data-g="c" cx="866" cy="777.5" r="3.4"/>
+<path class="t ink" data-g="c" d="M1001,390 1001,416 956,461 956,757.8"/>
+<circle class="via" data-g="c" cx="956" cy="757.8" r="3.4"/>
+<path class="t" data-g="c" d="M1014,390 1014,416 984,446 984,808.6 942,850.6 942,969.6"/>
+<path class="t" data-g="c" d="M1027,390 1027,416 1012,431 1012,892.8 988,916.8 988,1022.8"/>
+<path class="t ink" data-g="c" d="M1040,390 1040,416 1040,926.9"/>
+<path class="t" data-g="c" d="M1053,390 1053,416 1068,431 1068,904 1108,944 1108,1058"/>
+<path class="t" data-g="c" d="M1066,390 1066,416 1096,446 1096,822.1"/>
+<circle class="via" data-g="c" cx="1096" cy="822.1" r="3.4"/>
+<path class="t ink" data-g="c" d="M1079,390 1079,416 1124,461 1124,749.6 1175,800.6 1175,851.6"/>
+<circle class="via" data-g="c" cx="1175" cy="851.6" r="3.4"/>
+<path class="t" data-g="c" d="M1092,390 1092,416 1152,476 1152,651.4 1224,723.4 1224,842.4"/>
+<circle class="via" data-g="c" cx="1224" cy="842.4" r="3.4"/>
+<path class="t" data-g="d" d="M980,278 955,278 895,218 833.7,218 770.7,155 668.7,155"/>
+<circle class="via" data-g="d" cx="668.7" cy="155" r="3.4"/>
+<path class="t ink" data-g="d" d="M980,291 955,291 910,246 801.4,246"/>
+<circle class="via" data-g="d" cx="801.4" cy="246" r="3.4"/>
+<path class="t" data-g="d" d="M980,304 955,304 925,274 779.6,274 727.6,222 690.6,222"/>
+<circle class="via" data-g="d" cx="690.6" cy="222" r="3.4"/>
+<path class="t" data-g="d" d="M980,317 955,317 940,302 776.8,302 695.8,221 672.8,221"/>
+<circle class="via" data-g="d" cx="672.8" cy="221" r="3.4"/>
+<path class="t ink" data-g="d" d="M980,330 955,330 770.7,330"/>
+<circle class="via" data-g="d" cx="770.7" cy="330" r="3.4"/>
+<path class="t" data-g="d" d="M980,343 955,343 940,358 777.7,358 738.7,397 671.7,397"/>
+<circle class="via" data-g="d" cx="671.7" cy="397" r="3.4"/>
+<path class="t" data-g="d" d="M980,356 955,356 925,386 781.7,386 700.7,467 641.7,467"/>
+<circle class="via" data-g="d" cx="641.7" cy="467" r="3.4"/>
+<path class="t ink" data-g="d" d="M980,369 955,369 910,414 809.7,414 772.7,451 654.7,451"/>
+<circle class="via" data-g="d" cx="654.7" cy="451" r="3.4"/>
+<path class="t" data-g="d" d="M980,382 955,382 895,442 830.5,442 794.5,478 683.5,478"/>
+<circle class="via" data-g="d" cx="683.5" cy="478" r="3.4"/>
+<path class="t y" data-g="u" d="M1312,726V750L1284,778V908"/><path class="t y" data-g="u" d="M1346,726V760L1318,788V908"/><path class="t y" data-g="u" d="M1397,726V770L1369,798V908"/><path class="t y" data-g="u" d="M1431,726V780L1403,808V908"/><path class="t y" data-g="u" d="M1446,640H1490L1520,610V540"/><circle class="via y" data-g="u" cx="1520" cy="540" r="3.4"/><path class="t y" data-g="u" d="M1446,676H1560V930"/>
+</g>
+<path class="rib" stroke="#e8247a" d="M-40,838H618"/><path class="rib" stroke="#ff5a1f" d="M-40,844H618"/><path class="rib" stroke="#f5c400" d="M-40,850H618"/><path class="rib" stroke="#00a86b" d="M-40,856H618"/><path class="rib" stroke="#2357ff" d="M-40,862H618"/><path class="rib" stroke="#7a3cff" d="M-40,868H618"/><path class="rib" stroke="#121212" d="M-40,874H618"/><path class="rib" stroke="#9b9a93" d="M-40,880H618"/><g class="j1"><rect class="jb" x="610" y="826" width="40" height="70"/><rect class="jl" x="618" y="832" width="6" height="58"/></g><text class="silk" x="658" y="822" text-anchor="start">J1</text>
+<g class="chip2"><path class="pin" d="M1312,604v-10M1312,716v10"/><path class="pin" d="M1329,604v-10M1329,716v10"/><path class="pin" d="M1346,604v-10M1346,716v10"/><path class="pin" d="M1363,604v-10M1363,716v10"/><path class="pin" d="M1380,604v-10M1380,716v10"/><path class="pin" d="M1397,604v-10M1397,716v10"/><path class="pin" d="M1414,604v-10M1414,716v10"/><path class="pin" d="M1431,604v-10M1431,716v10"/><rect class="body2" x="1296" y="604" width="150" height="112"/><circle class="dot1" cx="1312" cy="620" r="4"/><text class="u2t" x="1371" y="668" text-anchor="middle">U2</text><text class="u2s" x="1371" y="690" text-anchor="middle">MCU·01</text></g><text class="silk" x="1296" y="582" text-anchor="start">U2</text><g class="fp"><rect class="pad sq" x="1465" y="765" width="10" height="10" rx="0"/><rect class="pad rnd" x="1465" y="781" width="10" height="10" rx="5"/><rect class="pad rnd" x="1481" y="765" width="10" height="10" rx="5"/><rect class="pad rnd" x="1481" y="781" width="10" height="10" rx="5"/><rect class="pad rnd" x="1497" y="765" width="10" height="10" rx="5"/><rect class="pad rnd" x="1497" y="781" width="10" height="10" rx="5"/><rect class="pad rnd" x="1513" y="765" width="10" height="10" rx="5"/><rect class="pad rnd" x="1513" y="781" width="10" height="10" rx="5"/><rect class="pad rnd" x="1529" y="765" width="10" height="10" rx="5"/><rect class="pad rnd" x="1529" y="781" width="10" height="10" rx="5"/><rect class="pad rnd" x="1545" y="765" width="10" height="10" rx="5"/><rect class="pad rnd" x="1545" y="781" width="10" height="10" rx="5"/><rect class="ol" x="1458" y="758" width="100" height="40"/></g><text class="silk" x="1458" y="814" text-anchor="start">J2</text>
+<g class="chip"><path class="pin" d="M988,270v-7M988,390v7M980,278h-7M1100,278h7"/><path class="pin" d="M1001,270v-7M1001,390v7M980,291h-7M1100,291h7"/><path class="pin" d="M1014,270v-7M1014,390v7M980,304h-7M1100,304h7"/><path class="pin" d="M1027,270v-7M1027,390v7M980,317h-7M1100,317h7"/><path class="pin" d="M1040,270v-7M1040,390v7M980,330h-7M1100,330h7"/><path class="pin" d="M1053,270v-7M1053,390v7M980,343h-7M1100,343h7"/><path class="pin" d="M1066,270v-7M1066,390v7M980,356h-7M1100,356h7"/><path class="pin" d="M1079,270v-7M1079,390v7M980,369h-7M1100,369h7"/><path class="pin" d="M1092,270v-7M1092,390v7M980,382h-7M1100,382h7"/><rect class="body" x="980" y="270" width="120" height="120"/><rect class="edge" x="987" y="277" width="106" height="106"/><rect class="cl-w" x="1030.6" y="312.0" width="5.4" height="5.4"/><rect class="cl-w" x="1037.4" y="312.0" width="5.4" height="5.4"/><rect class="cl-w" x="1044.2" y="312.0" width="5.4" height="5.4"/><rect class="cl-w" x="1023.8" y="318.8" width="5.4" height="5.4"/><rect class="cl-w" x="1051.0" y="318.8" width="5.4" height="5.4"/><rect class="cl-w" x="1017.0" y="325.6" width="5.4" height="5.4"/><rect class="cl-a" x="1030.6" y="325.6" width="5.4" height="5.4"/><rect class="cl-a" x="1044.2" y="325.6" width="5.4" height="5.4"/><rect class="cl-w" x="1057.8" y="325.6" width="5.4" height="5.4"/><rect class="cl-w" x="1017.0" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1023.8" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1030.6" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1037.4" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1044.2" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1051.0" y="332.4" width="5.4" height="5.4"/><rect class="cl-w" x="1057.8" y="332.4" width="5.4" height="5.4"/><text class="chip-t" x="1040" y="370" text-anchor="middle">JŽ·2026</text></g>
+<text class="silk" x="970" y="262" text-anchor="end">U1</text>
+<path class="cross" d="M1290,500h20M1300,490v20"/><circle class="cross" cx="1300" cy="500" r="4.5"/><path class="cross" d="M490,770h20M500,760v20"/><circle class="cross" cx="500" cy="770" r="4.5"/>
+<g class="callout" data-g="a"><path class="ldr" d="M928,72L800,100"/><circle class="lp" cx="800" cy="100" r="3"/></g><g class="callout" data-g="b"><path class="ldr" d="M1499,138L1468,112"/><circle class="lp" cx="1468" cy="112" r="3"/></g><g class="callout" data-g="c"><path class="ldr" d="M866,778L800,800"/><circle class="lp" cx="800" cy="800" r="3"/></g><g class="callout" data-g="d"><path class="ldr" d="M684,478L760,600"/><circle class="lp" cx="760" cy="600" r="3"/></g>
+<g class="bars" transform="translate(1474 846)"><rect x="0" y="0" width="2" height="22"/><rect x="4" y="0" width="1" height="22"/><rect x="7" y="0" width="3" height="22"/><rect x="12" y="0" width="1" height="22"/><rect x="15" y="0" width="1" height="22"/><rect x="18" y="0" width="4" height="22"/><rect x="24" y="0" width="1" height="22"/><rect x="27" y="0" width="2" height="22"/><rect x="31" y="0" width="1" height="22"/><rect x="34" y="0" width="3" height="22"/><rect x="39" y="0" width="1" height="22"/><rect x="42" y="0" width="2" height="22"/><rect x="46" y="0" width="1" height="22"/><rect x="49" y="0" width="1" height="22"/></g>
+
+</svg>
       </div>
+      <div class="container hero-inner">
+        <h1 id="hero-title">weby,<br> aplikace<br> a&nbsp;práce s&nbsp;AI<span class="dot" aria-hidden="true">.</span></h1>
+        <div class="hero-copy">
+          <p class="lead">
+            Stavím <em>weby, aplikace do telefonu a&nbsp;rozšíření do prohlížeče</em>
+            pro každého, kdo má nápad, a&nbsp;automatizuji opakovanou práci. Firmám a&nbsp;týmům
+            nabízím <em>AI workshopy</em>, po kterých AI používají efektivně a&nbsp;s&nbsp;rozmyslem.
+          </p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#portfolio">Moje projekty <span aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="#kontakt">Napsat mi</a>
+          </div>
+        </div>
+      </div>
+      <nav class="hero-index" aria-label="Projekty podle druhu">
+        <a href="#portfolio" data-filter="web" data-g="a" data-x="800" data-y="100"><span class="ring" aria-hidden="true">a</span><span class="t">Weby</span><span class="n">01</span></a>
+        <a href="#portfolio" data-filter="aplikace" data-g="b" data-x="1468" data-y="112" data-side="left"><span class="ring" aria-hidden="true">b</span><span class="t">Aplikace do telefonu</span><span class="n">02</span></a>
+        <a href="#portfolio" data-filter="rozsireni" data-g="c" data-x="800" data-y="800"><span class="ring" aria-hidden="true">c</span><span class="t">Rozšíření do prohlížeče</span><span class="n">01</span></a>
+        <a href="#portfolio" data-filter="vse" data-g="d" data-x="760" data-y="600"><span class="ring" aria-hidden="true">d</span><span class="t">Všechny projekty <span aria-hidden="true">→</span></span><span class="n">04</span></a>
+      </nav>
     </section>
 
     <!-- ============ Služby ============ -->
-    <section id="sluzby" class="section" aria-labelledby="sluzby-title">
+    <section id="sluzby" data-hud="§01 služby" class="section sec-services" aria-labelledby="sluzby-title">
       <div class="container">
-        <header class="section-head">
-          <span class="ghost" aria-hidden="true">01</span>
-          <h2 id="sluzby-title">Co dokážu</h2>
+        <header class="sec-head reveal">
+          <span class="node" data-wire="left" aria-hidden="true"></span>
+          <span class="num" aria-hidden="true">01</span>
+          <h2 id="sluzby-title">co dokážu<span class="dot" aria-hidden="true">.</span></h2>
+          <span class="head-rib drift" data-speed="-.06" aria-hidden="true"></span>
         </header>
-        <ul class="services">
-          <li class="card reveal">
-            <svg class="icon" viewBox="0 0 12 12" aria-hidden="true">
-              <rect x="1" y="2" width="10" height="1"/><rect x="1" y="8" width="10" height="1"/>
-              <rect x="1" y="2" width="1" height="7"/><rect x="10" y="2" width="1" height="7"/>
-              <rect x="5" y="9" width="2" height="1"/><rect x="3" y="10" width="6" height="1"/>
-            </svg>
-            <h3>Vývoj webů</h3>
-            <p>Prezentační weby a&nbsp;redesigny, které jasně řeknou, co nabízíte, a&nbsp;dovedou zákazníka k&nbsp;poptávce.</p>
-            <ul class="ticks">
-              <li>Návrh a&nbsp;grafika na míru</li>
-              <li>Rychlé a&nbsp;přehledné i&nbsp;na mobilu</li>
-              <li>Nasazení na doménu</li>
-            </ul>
-            <a class="more" href="#portfolio" data-filter="web">Ukázat weby <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="card reveal">
-            <svg class="icon" viewBox="0 0 12 12" aria-hidden="true">
-              <rect x="3" y="0" width="6" height="1"/><rect x="3" y="11" width="6" height="1"/>
-              <rect x="3" y="0" width="1" height="12"/><rect x="8" y="0" width="1" height="12"/>
-              <rect x="5" y="9" width="2" height="1"/><rect x="5" y="3" width="2" height="1"/><rect x="5" y="5" width="2" height="2"/>
-            </svg>
-            <h3>Aplikace a&nbsp;nástroje</h3>
-            <p>Aplikace do telefonu, rozšíření do prohlížeče a&nbsp;automatizace, které ušetří ruční práci.</p>
-            <ul class="ticks">
-              <li>Aplikace, které fungují i&nbsp;offline</li>
-              <li>Rozšíření do prohlížeče</li>
-              <li>Napojení na API a&nbsp;automatizace</li>
-            </ul>
-            <a class="more" href="#portfolio" data-filter="aplikace">Ukázat aplikace <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="card reveal">
-            <svg class="icon" viewBox="0 0 12 12" aria-hidden="true">
-              <rect x="0" y="1" width="12" height="1"/><rect x="0" y="7" width="12" height="1"/>
-              <rect x="0" y="1" width="1" height="7"/><rect x="11" y="1" width="1" height="7"/>
-              <rect x="2" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="8" y="4" width="2" height="1"/>
-              <rect x="2" y="8" width="2" height="1"/><rect x="2" y="9" width="1" height="1"/>
-            </svg>
-            <h3>AI workshopy pro&nbsp;firmy</h3>
-            <p>Praktické workshopy a&nbsp;lekce, po kterých tým AI asistenty používá efektivně, bezpečně a&nbsp;s&nbsp;rozmyslem.</p>
-            <ul class="ticks">
-              <li>Úvod do AI asistentů pro celý tým</li>
-              <li>Cvičení na vašich skutečných úlohách</li>
-              <li>Bezpečnost a&nbsp;ochrana dat</li>
-            </ul>
-            <a class="more" href="#kontakt">Domluvit workshop <span aria-hidden="true">→</span></a>
-          </li>
-        </ul>
-        <div class="services-more reveal">
-          <p><strong>Nebo něco úplně jiného.</strong> Tohle jsou jen věci, které dělám nejčastěji. Máte nápad, který se sem nevejde? Napište mi a&nbsp;vymyslíme, jak na to.</p>
-          <a class="btn btn-line" href="#kontakt">Probrat nápad <span aria-hidden="true">→</span></a>
+        <div class="collage">
+          <span class="layer layer-ct drift" data-speed=".05" aria-hidden="true"></span>
+          <ul class="services">
+            <li class="service slip reveal">
+              <figure class="fig" aria-hidden="true">
+                <svg viewBox="0 0 240 150">
+                  <path class="dim" d="M24,14H216M24,10v8M216,10v8"/><text class="fig-t" x="120" y="10" text-anchor="middle">na míru</text>
+                  <rect class="ln frame" x="24" y="26" width="192" height="114"/>
+                  <path class="ln" d="M24,40H216"/><circle class="ln" cx="33" cy="33" r="2.4"/><circle class="ln" cx="41" cy="33" r="2.4"/><circle class="ln" cx="49" cy="33" r="2.4"/>
+                  <rect class="sky fa" x="34" y="50" width="104" height="58"/>
+                  <rect class="ln" x="34" y="50" width="104" height="58"/>
+                  <path class="ln" d="M150,54H204M150,64H196M150,74H200"/>
+                  <rect class="fillk" x="150" y="88" width="42" height="12"/>
+                  <path class="ln" d="M34,120H120M34,128H96"/>
+                  <circle class="rd" cx="192" cy="94" r="3"/>
+                </svg>
+              </figure>
+              <span class="pins" aria-hidden="true"></span><span class="ref" aria-hidden="true">U1</span>
+              <h3>Vývoj webů</h3>
+              <p>Prezentační weby a&nbsp;redesigny, které jasně řeknou, co nabízíte, a&nbsp;dovedou zákazníka k&nbsp;poptávce.</p>
+              <ul class="ticks">
+                <li>Návrh a&nbsp;grafika na míru</li>
+                <li>Rychlé a&nbsp;přehledné i&nbsp;na mobilu</li>
+                <li>Nasazení na doménu</li>
+              </ul>
+              <a class="more" href="#portfolio" data-filter="web">Ukázat weby <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="service slip reveal">
+              <figure class="fig" aria-hidden="true">
+                <svg viewBox="0 0 240 150">
+                  <path class="dim" d="M70,14H130M70,10v8M130,10v8"/><text class="fig-t" x="100" y="10" text-anchor="middle">offline</text>
+                  <rect class="ln frame" x="70" y="24" width="60" height="118" rx="8"/>
+                  <path class="ln" d="M92,31H108"/>
+                  <rect class="sky fb" x="77" y="40" width="46" height="40"/><rect class="ln" x="77" y="40" width="46" height="40"/>
+                  <path class="ln" d="M77,90H118M77,98H108M77,106H114"/>
+                  <rect class="fillk" x="77" y="118" width="46" height="12"/>
+                  <path class="t2" d="M130,60H156L170,46H214"/><circle class="via2" cx="214" cy="46" r="3"/>
+                  <path class="t2" d="M130,84H186L200,98H214"/><circle class="via2" cx="214" cy="98" r="3"/>
+                  <rect class="ln" x="162" y="72" width="22" height="22"/><path class="ln" d="M166,78h14M166,83h14M166,88h9"/>
+                  <circle class="rd" cx="184" cy="72" r="3"/>
+                </svg>
+              </figure>
+              <span class="pins" aria-hidden="true"></span><span class="ref" aria-hidden="true">U2</span>
+              <h3>Aplikace a&nbsp;nástroje</h3>
+              <p>Aplikace do telefonu, rozšíření do prohlížeče a&nbsp;automatizace, které ušetří ruční práci.</p>
+              <ul class="ticks">
+                <li>Aplikace, které fungují i&nbsp;offline</li>
+                <li>Rozšíření do prohlížeče</li>
+                <li>Napojení na API a&nbsp;automatizace</li>
+              </ul>
+              <a class="more" href="#portfolio" data-filter="aplikace">Ukázat aplikace <span aria-hidden="true">→</span></a>
+            </li>
+            <li class="service slip reveal">
+              <figure class="fig" aria-hidden="true">
+                <svg viewBox="0 0 240 150">
+                  <path class="dim" d="M40,14H200M40,10v8M200,10v8"/><text class="fig-t" x="120" y="10" text-anchor="middle">celý tým</text>
+                  <circle class="sky fc" cx="120" cy="82" r="30"/><circle class="ln" cx="120" cy="82" r="30"/>
+                  <path class="fillk" d="M120,64l4,14l14,4l-14,4l-4,14l-4,-14l-14,-4l14,-4z"/>
+                  <path class="t2" d="M90,82H58M150,82H182M120,52V36M120,112V128M99,61L74,36M141,61L166,36M99,103L74,128M141,103L166,128"/>
+                  <circle class="node2" cx="48" cy="82" r="9"/><circle class="node2" cx="192" cy="82" r="9"/>
+                  <circle class="node2" cx="66" cy="30" r="9"/><circle class="node2" cx="174" cy="30" r="9"/>
+                  <circle class="node2" cx="66" cy="134" r="9"/><circle class="node2" cx="174" cy="134" r="9"/>
+                  <circle class="rd" cx="120" cy="36" r="3.4"/><circle class="rd" cx="120" cy="128" r="3.4"/>
+                </svg>
+              </figure>
+              <span class="pins" aria-hidden="true"></span><span class="ref" aria-hidden="true">U3</span>
+              <h3>AI workshopy pro&nbsp;firmy</h3>
+              <p>Praktické workshopy a&nbsp;lekce, po kterých tým AI asistenty používá efektivně, bezpečně a&nbsp;s&nbsp;rozmyslem.</p>
+              <ul class="ticks">
+                <li>Úvod do AI asistentů pro celý tým</li>
+                <li>Cvičení na vašich skutečných úlohách</li>
+                <li>Bezpečnost a&nbsp;ochrana dat</li>
+              </ul>
+              <a class="more" href="#kontakt">Domluvit workshop <span aria-hidden="true">→</span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="statement reveal">
+          <span class="ref ref-fp" aria-hidden="true">U4 · volná patice</span><span class="pads" aria-hidden="true"></span>
+          <p class="statement-big"><strong>Nebo něco úplně jiného<span class="dot">.</span></strong></p>
+          <div class="statement-side">
+            <p>Tohle jsou jen věci, které dělám nejčastěji. Máte nápad, který se sem nevejde? Napište mi a&nbsp;vymyslíme, jak na to.</p>
+            <a class="btn btn-solid" href="#kontakt">Probrat nápad <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ Projekty ============ -->
-    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+    <section id="portfolio" data-hud="§02 projekty" class="section sec-projects" aria-labelledby="portfolio-title">
       <div class="container">
-        <header class="section-head">
-          <span class="ghost" aria-hidden="true">02</span>
-          <h2 id="portfolio-title">Co jsem postavil</h2>
+        <header class="sec-head sec-head-r reveal">
+          <span class="node" data-wire="right" aria-hidden="true"></span>
+          <span class="num" aria-hidden="true">02</span>
+          <h2 id="portfolio-title">co jsem postavil<span class="dot" aria-hidden="true">.</span></h2>
+          <span class="head-rib drift" data-speed="-.06" aria-hidden="true"></span>
         </header>
-
         <div class="filters" role="group" aria-label="Zobrazit projekty" hidden>
           <button type="button" data-filter="vse" aria-pressed="true">Vše <span>4</span></button>
           <button type="button" data-filter="web" aria-pressed="false">Weby <span>1</span></button>
@@ -153,39 +282,43 @@
         <div class="project-list">
           <!-- Výtahy Kvadro -->
           <article class="project project-feature reveal" data-kind="web" aria-labelledby="p-kvadro">
-            <div class="compare" style="--pos: 50%">
-              <img src="img/kvadro-po.webp" alt="Nový návrh webu Výtahy Kvadro, úvod v mobilním zobrazení" width="623" height="1000" loading="lazy" decoding="async">
-              <div class="compare-before">
-                <img src="img/kvadro-pred.webp" alt="Původní web Výtahy Kvadro, úvod v mobilním zobrazení" width="623" height="1000" loading="lazy" decoding="async">
+            <div class="plate">
+                            <div class="compare" style="--pos: 50%">
+                <img src="img/kvadro-po.webp" alt="Nový návrh webu Výtahy Kvadro, úvod v mobilním zobrazení" width="623" height="1000" loading="lazy" decoding="async">
+                <div class="compare-before">
+                  <img src="img/kvadro-pred.webp" alt="Původní web Výtahy Kvadro, úvod v mobilním zobrazení" width="623" height="1000" loading="lazy" decoding="async">
+                </div>
+                <span class="compare-tag tag-left" aria-hidden="true">a — před</span>
+                <span class="compare-tag tag-right" aria-hidden="true">b — po</span>
+                <span class="compare-line" aria-hidden="true"></span>
+                <label class="visually-hidden" for="kvadro-range">Porovnání původního a&nbsp;nového webu</label>
+                <input id="kvadro-range" class="compare-range" type="range" min="0" max="100" value="50">
               </div>
-              <span class="compare-tag tag-left" aria-hidden="true">Před</span>
-              <span class="compare-tag tag-right" aria-hidden="true">Po</span>
-              <span class="compare-line" aria-hidden="true"></span>
-              <label class="visually-hidden" for="kvadro-range">Porovnání původního a&nbsp;nového webu</label>
-              <input id="kvadro-range" class="compare-range" type="range" min="0" max="100" value="50">
             </div>
             <div class="project-body">
               <p class="meta"><span>Web · redesign</span><span class="status status-wip">Dokončuji</span></p>
-              <h3 id="p-kvadro">Výtahy Kvadro</h3>
-              <p>Nový web pro českého výrobce výtahů, jeřábů a&nbsp;kovovýroby z&nbsp;Ústí nad Orlicí. Posuňte jezdcem a&nbsp;porovnejte původní web s&nbsp;novým návrhem.</p>
-              <dl class="facts">
-                <div><dt>Problém</dt><dd>Původní web působil jako obecná šablona a&nbsp;to hlavní bylo schované v&nbsp;textu.</dd></div>
-                <div><dt>Řešení</dt><dd>Výrazná typografie, černo-žlutá paleta podle značky, jasná nabídka a&nbsp;poptávka hned v&nbsp;úvodu.</dd></div>
-                <div><dt>Spuštění</dt><dd>Do měsíce. Do té doby běží původní web.</dd></div>
-              </dl>
-              <div class="project-links">
-                <a class="btn btn-solid" href="img/kvadro-po-full.webp" data-viewer="kvadro-full">Prohlédnout celý web<span aria-hidden="true"> ↓</span></a>
-                <a class="more" href="https://vytahykvadro.cz">Zobrazit Výtahy Kvadro <span aria-hidden="true">→</span></a>
+              <h3 id="p-kvadro"><span>Výtahy</span> <span>Kvadro</span></h3>
+              <div class="slip feature-slip">
+                <p>Nový web pro českého výrobce výtahů, jeřábů a&nbsp;kovovýroby z&nbsp;Ústí nad Orlicí. Posuňte jezdcem a&nbsp;porovnejte původní web s&nbsp;novým návrhem.</p>
+                <dl class="facts">
+                  <div><dt>Problém</dt><dd>Původní web působil jako obecná šablona a&nbsp;to hlavní bylo schované v&nbsp;textu.</dd></div>
+                  <div><dt>Řešení</dt><dd>Výrazná typografie, černo-žlutá paleta podle značky, jasná nabídka a&nbsp;poptávka hned v&nbsp;úvodu.</dd></div>
+                  <div><dt>Spuštění</dt><dd>Do měsíce. Do té doby běží původní web.</dd></div>
+                </dl>
+                <div class="project-links">
+                  <a class="btn btn-solid" href="img/kvadro-po-full.webp" data-viewer="kvadro-full">Prohlédnout celý web<span aria-hidden="true"> ↓</span></a>
+                  <a class="more" href="https://vytahykvadro.cz">Zobrazit Výtahy Kvadro <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Hraz -->
-          <article class="project project-wide reveal" data-kind="rozsireni" aria-labelledby="p-hraz">
-            <a class="shot" href="https://hraz.hrot.org" tabindex="-1" aria-hidden="true">
+          <article class="project project-card p-hraz reveal" data-kind="rozsireni" aria-labelledby="p-hraz">
+            <a class="media media-wide" href="https://hraz.hrot.org" tabindex="-1" aria-hidden="true">
               <img src="img/hraz.webp" alt="" width="1024" height="640" loading="lazy" decoding="async">
             </a>
-            <div class="project-body">
+            <div class="project-body slip">
               <p class="meta"><span>Rozšíření do prohlížeče</span><span class="status">Online</span></p>
               <h3 id="p-hraz">Hraz</h3>
               <p>Zpomalí cestu na rozptylující weby, ohlídá denní limity a&nbsp;odměňuje soustředění: za každou minutu přibude kláda do pixelové hráze.</p>
@@ -195,11 +328,11 @@
           </article>
 
           <!-- Panev -->
-          <article class="project project-app reveal" data-kind="aplikace" aria-labelledby="p-panev">
-            <a class="phone" href="https://panev.hrot.org" tabindex="-1" aria-hidden="true">
+          <article class="project project-card p-panev reveal" data-kind="aplikace" aria-labelledby="p-panev">
+            <a class="media media-phone" href="https://panev.hrot.org" tabindex="-1" aria-hidden="true">
               <img src="img/panev.webp" alt="" width="540" height="919" loading="lazy" decoding="async">
             </a>
-            <div class="project-body">
+            <div class="project-body slip">
               <p class="meta"><span>Aplikace do telefonu</span><span class="status">Online</span></p>
               <h3 id="p-panev">Panev</h3>
               <p>Recepty a&nbsp;vaření krok po kroku. Přes 150 receptů pro každý způsob stravování, režim vaření s&nbsp;časovači a&nbsp;nákupní seznam.</p>
@@ -209,11 +342,11 @@
           </article>
 
           <!-- Sousto -->
-          <article class="project project-app reveal" data-kind="aplikace" aria-labelledby="p-sousto">
-            <a class="phone" href="https://sousto.hrot.org" tabindex="-1" aria-hidden="true">
+          <article class="project project-card p-sousto reveal" data-kind="aplikace" aria-labelledby="p-sousto">
+            <a class="media media-phone" href="https://sousto.hrot.org" tabindex="-1" aria-hidden="true">
               <img src="img/sousto.webp" alt="" width="540" height="919" loading="lazy" decoding="async">
             </a>
-            <div class="project-body">
+            <div class="project-body slip">
               <p class="meta"><span>Aplikace do telefonu</span><span class="status">Online</span></p>
               <h3 id="p-sousto">Sousto</h3>
               <p>Počítání kalorií a&nbsp;bílkovin. Skenování čárových kódů, zápis jídla během pár vteřin a&nbsp;nápady na jídlo podle toho, jak jíte.</p>
@@ -226,38 +359,43 @@
     </section>
 
     <!-- ============ O mně ============ -->
-    <section id="o-mne" class="section" aria-labelledby="o-mne-title">
+    <section id="o-mne" data-hud="§03 jak pracuji" class="section sec-about" aria-labelledby="o-mne-title">
       <div class="container">
-        <header class="section-head">
-          <span class="ghost" aria-hidden="true">03</span>
-          <h2 id="o-mne-title">Jak pracuji</h2>
+        <header class="sec-head reveal">
+          <span class="node" data-wire="left" aria-hidden="true"></span>
+          <span class="num" aria-hidden="true">03</span>
+          <h2 id="o-mne-title">jak pracuji<span class="dot" aria-hidden="true">.</span></h2>
         </header>
         <p class="about-lead reveal">
-          Každý web a&nbsp;aplikaci stavím tak, aby co nejlépe vyhovovaly vám a&nbsp;vašim
-          zákazníkům. Nejdřív se ptám, k&nbsp;čemu to má sloužit, a&nbsp;teprve potom navrhuji a&nbsp;programuji.
+          Každý web a&nbsp;aplikaci stavím tak, aby co nejlépe vyhovovaly <mark>vám a&nbsp;vašim
+          zákazníkům</mark>. Nejdřív se ptám, k&nbsp;čemu to má sloužit, a&nbsp;teprve potom navrhuji a&nbsp;programuji.
           S&nbsp;AI pracuji denně a&nbsp;rád ukazuji ostatním, jak ji používat s&nbsp;rozmyslem.
         </p>
-        <ol class="principles">
-          <li class="reveal"><span class="pn" aria-hidden="true">01</span><h3>Podle vás</h3><p>Vzhled, funkce i&nbsp;rozsah se řídí tím, co potřebujete. Na všem se domluvíme a&nbsp;nic vám nevnucuji.</p></li>
-          <li class="reveal"><span class="pn" aria-hidden="true">02</span><h3>Jednoduše a&nbsp;rychle</h3><p>Čistý kód bez zbytečných závislostí. Stránky se načtou hned i&nbsp;na starším telefonu a&nbsp;snadno se udržují.</p></li>
-          <li class="reveal"><span class="pn" aria-hidden="true">03</span><h3>Soukromí jako standard</h3><p>Ve svých projektech nepoužívám sledovací cookies ani analytiku třetích stran. Když je chcete, nasadím je, ale výchozí volba to není.</p></li>
-        </ol>
+        <div class="principles-wrap reveal">
+          <svg class="principles-trace" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0,20H330L400,110H730L770,60H1200"/>
+          </svg>
+          <div class="bus-parts" aria-hidden="true"><span class="part part-r" style="left:17%;top:20px">R1</span><span class="part part-c" style="left:47%;top:110px">C2</span><span class="part part-d" style="left:82%;top:60px">D3</span></div>
+          <ol class="principles">
+            <li><span class="pn" aria-hidden="true">01</span><h3>Podle vás</h3><p>Vzhled, funkce i&nbsp;rozsah se řídí tím, co potřebujete. Na všem se domluvíme a&nbsp;nic vám nevnucuji.</p></li>
+            <li><span class="pn" aria-hidden="true">02</span><h3>Jednoduše a&nbsp;rychle</h3><p>Čistý kód bez zbytečných závislostí. Stránky se načtou hned i&nbsp;na starším telefonu a&nbsp;snadno se udržují.</p></li>
+            <li><span class="pn" aria-hidden="true">03</span><h3>Soukromí jako standard</h3><p>Ve svých projektech nepoužívám sledovací cookies ani analytiku třetích stran. Když je chcete, nasadím je, ale výchozí volba to není.</p></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ============ Kontakt ============ -->
-    <section id="kontakt" class="section section-contact" aria-labelledby="kontakt-title">
-      <div class="container">
-        <header class="section-head">
-          <span class="ghost" aria-hidden="true">04</span>
-          <h2 id="kontakt-title">Pojďme něco vymyslet</h2>
-        </header>
-        <div class="contact reveal">
-          <p>Máte projekt, nebo chcete workshop pro svůj tým? Napište mi pár vět o&nbsp;tom, co potřebujete. Ozvu se.</p>
-          <div class="contact-row">
-            <a class="mail" href="mailto:zemlickaj2004@seznam.cz">zemlickaj2004@seznam.cz</a>
-            <button class="btn btn-line copy" type="button" data-copy="zemlickaj2004@seznam.cz" hidden>Zkopírovat</button>
-          </div>
+    <section id="kontakt" data-hud="§04 kontakt" class="sec-contact" aria-labelledby="kontakt-title">
+      <div class="band" aria-hidden="true"></div>
+      <div class="container contact">
+        <span class="num" aria-hidden="true">04</span>
+        <h2 id="kontakt-title"><span class="tape">pojďme něco vymyslet<span class="dot" aria-hidden="true">.</span></span></h2>
+        <p class="contact-text"><span class="tape">Máte projekt, nebo chcete workshop pro svůj tým? Napište mi pár vět o&nbsp;tom, co potřebujete. Ozvu se.</span></p>
+        <div class="contact-row">
+          <span class="node node-end" data-wire="end" aria-hidden="true"></span>
+          <a class="mail" href="mailto:zemlickaj2004@seznam.cz">zemlickaj2004@seznam.cz</a>
+          <button class="btn btn-solid copy" type="button" data-copy="zemlickaj2004@seznam.cz" hidden>Zkopírovat</button>
         </div>
       </div>
     </section>
@@ -279,10 +417,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <span class="logo"><svg class="logo-mark" viewBox="0 0 7 4" aria-hidden="true"><rect class="lb" x="2.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="3.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="4.07" y="0.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="1.07" y="1.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="5.07" y="1.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="0.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="ls" x="2.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="ls" x="4.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="6.07" y="2.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="0.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="1.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="2.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="3.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="4.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="5.07" y="3.07" width=".86" height=".86" rx=".12"/><rect class="lb" x="6.07" y="3.07" width=".86" height=".86" rx=".12"/></svg><span>Jan Žemlička</span></span>
       <p class="credit">Vytvořili Jan Žemlička a&nbsp;Claude · Žádná práva vyhrazena</p>
-      <nav class="footer-nav" aria-label="Odkazy v patičce">
-        <a href="#uvod">Nahoru ↑</a>
-      </nav>
+      <a class="top" href="#uvod">Nahoru ↑</a>
     </div>
   </footer>
 
