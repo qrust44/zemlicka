@@ -11,8 +11,8 @@ Plain static HTML and CSS, no build step and no dependencies. Hosted on GitHub P
 ## Structure
 
 - `index.html` – the whole site (Czech).
-- `styles.css` – styles: a poster-like layout in full-width colour bands (light green #d4f26a, black, light grey), very condensed uppercase headings, sharp corners and thin rules.
-- `main.js` – small enhancements: navigation highlight, before/after slider, full-page viewer, copy-email button. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
+- `styles.css` – styles: black base, fluorescent green #39ff14 as the accent, each project with its own colour; projects as an accordion, a separate AI workshops section, gentle fades on scroll.
+- `main.js` – small enhancements: fade-in on scroll, navigation highlight, opening a project from a link, before/after slider, full-page viewer, copy-email button. Optional; the site works without JavaScript (projects are native `<details>`) and respects `prefers-reduced-motion`.
 - `fonts/` – self-hosted Archivo, a variable font whose width axis gives both the condensed headings and the body text (SIL Open Font License, see `fonts/OFL-Archivo.txt`).
 - `img/` – portfolio screenshots (WebP).
 - `404.html` – not-found page.

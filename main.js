@@ -1,26 +1,75 @@
 /* Small enhancements; the site works fully without them. */
 (() => {
   'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header border once the page scrolls ---------- */
+  const top = document.querySelector('.top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Reveal on scroll (staggered within a group) ---------- */
+  const reveals = [...document.querySelectorAll('.reveal')];
+  if ('IntersectionObserver' in window && !reduced) {
+    reveals.forEach(el => {
+      const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+      const i = sibs.indexOf(el);
+      if (sibs.length > 1 && i > 0) el.style.setProperty('--d', Math.min(i, 6) * 0.06 + 's');
+    });
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
 
   /* ---------- Navigation: mark the section in view ---------- */
   const links = [...document.querySelectorAll('.menu a')];
   const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     const seen = new Map();
-    const mark = () => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => seen.set(e.target, e.isIntersecting));
       let current = null;
       for (const s of sections) if (seen.get(s)) current = s;
       links.forEach(a => {
         if (current && a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
-    };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => seen.set(e.target, e.isIntersecting));
-      mark();
-    }, { rootMargin: '-45% 0px -50% 0px' });
+    }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(s => io.observe(s));
   }
+
+  /* ---------- Projects: open the one a link points to ---------- */
+  const openFromHash = () => {
+    const el = location.hash && document.querySelector(location.hash);
+    if (el && el.matches('details.project')) {
+      el.open = true;
+      el.querySelector('summary').focus({ preventScroll: true });
+    }
+  };
+  addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  /* keep an opened project in view (its neighbour may close above it) */
+  document.querySelectorAll('details.project').forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      setTimeout(() => {
+        const r = d.getBoundingClientRect();
+        const head = top.offsetHeight + 12;
+        if (r.top < head || r.top > innerHeight * 0.6) {
+          scrollTo({ top: scrollY + r.top - head, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      }, 480);
+    });
+  });
 
   /* ---------- Before/after slider ---------- */
   document.querySelectorAll('.compare').forEach(box => {
