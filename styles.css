@@ -140,7 +140,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .actions .btn { min-height: 3.25rem; padding: 0 1.6rem; font-size: 1.0625rem; }
 .matrix { align-self: stretch; min-height: 16rem; }
 .hero-index {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, auto);
   margin-top: clamp(1rem, 3vh, 2rem); border-top: 1px solid var(--line);
   background: rgba(10, 10, 10, .6);
 }
@@ -317,7 +317,7 @@ main:focus { outline: none; }
   .project-feature, .project-wide, .project-app { grid-template-columns: 1fr; }
   .project-app { grid-column: 1 / -1; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
   .hero-index { grid-template-columns: repeat(2, 1fr); }
-  .hero-index a:nth-child(3) { padding-left: 0; border-left: 0; }
+  .hero-index a:nth-child(odd) { padding-left: 0; border-left: 0; }
   .hero-index a:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
