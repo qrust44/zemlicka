@@ -11,8 +11,8 @@ Plain static HTML and CSS, no build step and no dependencies. Hosted on GitHub P
 ## Structure
 
 - `index.html` – the whole site (Czech).
-- `styles.css` – styles (black and white, pixel accents).
-- `main.js` – small enhancements: navigation highlights the current section, scroll progress bar, reveal on scroll, before/after slider, full-page viewer, project filter, copy-email button, interactive pixel mark. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
+- `styles.css` – styles (black, grey and light green #d4f26a; floating header, bento tiles with a pointer spotlight, pixel headings).
+- `main.js` – small enhancements: interactive dot-matrix screen in the hero (reacts to the pointer and taps, cycles through the services), counters and filter with a sliding pill, headings that "decode" when they appear, navigation highlight and scroll progress, reveal on scroll, before/after slider, full-page viewer, copy-email button with a pixel burst. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
 - `fonts/` – self-hosted Jersey 15 (pixel headings and numbers), Doto (large dot-matrix numbers) and Geist (body text) (SIL Open Font License, see the `OFL-*.txt` files in `fonts/`).
 - `img/` – portfolio screenshots (WebP).
 - `404.html` – not-found page.
