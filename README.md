@@ -11,9 +11,9 @@ Plain static HTML and CSS, no build step and no dependencies. Hosted on GitHub P
 ## Structure
 
 - `index.html` – the whole site (Czech).
-- `styles.css` – styles (black, grey and light green #d4f26a; floating header, bento tiles with a pointer spotlight, pixel headings).
-- `main.js` – small enhancements: interactive dot-matrix screen in the hero (reacts to the pointer and taps, cycles through the services), counters and filter with a sliding pill, headings that "decode" when they appear, navigation highlight and scroll progress, reveal on scroll, before/after slider, full-page viewer, copy-email button with a pixel burst. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
-- `fonts/` – self-hosted Jersey 15 (pixel headings and numbers), Doto (large dot-matrix numbers) and Geist (body text) (SIL Open Font License, see the `OFL-*.txt` files in `fonts/`).
+- `styles.css` – styles: a poster-like layout in full-width colour bands (light green #d4f26a, black, light grey), very condensed uppercase headings, sharp corners and thin rules.
+- `main.js` – small enhancements: navigation highlight, before/after slider, full-page viewer, copy-email button. Optional; the site works without JavaScript and respects `prefers-reduced-motion`.
+- `fonts/` – self-hosted Archivo, a variable font whose width axis gives both the condensed headings and the body text (SIL Open Font License, see `fonts/OFL-Archivo.txt`).
 - `img/` – portfolio screenshots (WebP).
 - `404.html` – not-found page.
 - `og.png`, `apple-touch-icon.png` – share preview and home-screen icon.
